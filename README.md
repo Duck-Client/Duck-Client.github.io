@@ -15,6 +15,6 @@ Install Fabric Loader and Fabric API, then either put the jar in your `mods` fol
 ## Presets
 
 [presets/](presets) holds one preset per MCTiers mode. The client downloads them on its first start; switch in the top
-right of the menu. They set module settings and key binds, not which modules are on.
+right of the menu. Each holds only the modules its kit uses, with their settings and key binds. It does not switch them on.
 
 Use only where client mods are allowed. Not affiliated with Mojang or Microsoft.

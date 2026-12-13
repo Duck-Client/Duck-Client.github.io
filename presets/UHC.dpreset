@@ -4,16 +4,17 @@
   "version": 1,
   "modules": {
     "AimAssist": {
-      "key": "key.keyboard.r",
+      "key": "",
       "settings": {
         "Slowdown Sens": 0.15,
         "Disable While Moving": true,
         "Only In Encounter": true,
         "Ignore Friends": true
-      }
+      },
+      "star": true
     },
     "AimBot": {
-      "key": "key.keyboard.y",
+      "key": "key.keyboard.r",
       "settings": {
         "Range": 4.0,
         "Players Only": true,
@@ -27,10 +28,11 @@
         "Silent": false,
         "Movement Fix": true,
         "Resume Delay (ms)": 75.0
-      }
+      },
+      "star": true
     },
     "Triggerbot": {
-      "key": "key.keyboard.g",
+      "key": "",
       "settings": {
         "Players Only": true,
         "Extra Delay": -20.0,
@@ -47,10 +49,11 @@
         "Miss Delay (ms)": 120.0,
         "Ignore Friends": true,
         "Only With Weapon": true
-      }
+      },
+      "star": true
     },
     "JumpReset": {
-      "key": "key.keyboard.h",
+      "key": "",
       "settings": {
         "Chance": 90.0,
         "Late Chance": 5.0,
@@ -58,10 +61,11 @@
         "Max Hold": 3.0,
         "Only Forward": true,
         "Only In Combat": true
-      }
+      },
+      "star": true
     },
     "NameTags": {
-      "key": "key.keyboard.m",
+      "key": "",
       "settings": {
         "Health": true,
         "Armor": true,
@@ -74,23 +78,23 @@
         "Range": 96.0,
         "Item Range": 24.0,
         "Item Limit": 4.0
-      }
+      },
+      "star": true
     },
     "AutoShield": {
-      "key": "key.keyboard.v",
+      "key": "",
       "settings": {
-        "Range": 5.0,
-        "Only When Looking": true,
         "Projectiles": true,
         "Archers": true,
         "Archer Range": 32.0,
         "Ignore Friends": true,
         "Select From Hotbar": false,
         "Hold (ticks)": 6.0
-      }
+      },
+      "star": true
     },
     "AttributeSwap": {
-      "key": "key.keyboard.b",
+      "key": "",
       "settings": {
         "Shield Break": true,
         "Density Mace": false,
@@ -104,10 +108,11 @@
         "Swap Back": true,
         "Back Delay (ticks)": 4.0,
         "Back Jitter (ticks)": 1.0
-      }
+      },
+      "star": true
     },
     "BowAimbot": {
-      "key": "key.keyboard.n",
+      "key": "",
       "settings": {
         "Range": 50.0,
         "FOV": 60.0,
@@ -117,41 +122,46 @@
         "Players Only": true,
         "Ignore Friends": true,
         "Only In Encounter": false
-      }
+      },
+      "star": true
     },
     "AutoWeb": {
-      "key": "key.keyboard.j",
+      "key": "",
       "settings": {
         "Target Range": 6.0,
         "Reaction (ms)": 80.0,
         "Cooldown (ticks)": 10.0,
         "Prefer Offhand": true,
         "Ignore Friends": true
-      }
+      },
+      "star": true
     },
     "AutoDrain": {
-      "key": "key.keyboard.u",
+      "key": "",
       "settings": {
         "Reaction (ms)": 110.0,
         "Reaction Jitter (ms)": 40.0,
         "Miss Chance %": 0.0,
         "Ignore Friends": true
-      }
+      },
+      "star": true
     },
     "AutoDrainWeb": {
-      "key": "key.keyboard.i",
+      "key": "",
       "settings": {
         "Reaction (ms)": 110.0,
         "Reaction Jitter (ms)": 40.0,
         "Prefer Offhand": true,
         "Ignore Friends": true
-      }
+      },
+      "star": true
     },
     "ShieldStatus": {
-      "key": "key.keyboard.p",
+      "key": "",
       "settings": {
         "Render HUD": true
-      }
+      },
+      "star": true
     }
   }
 }

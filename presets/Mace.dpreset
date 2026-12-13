@@ -4,16 +4,17 @@
   "version": 1,
   "modules": {
     "AimAssist": {
-      "key": "key.keyboard.r",
+      "key": "",
       "settings": {
         "Slowdown Sens": 0.15,
         "Disable While Moving": true,
         "Only In Encounter": true,
         "Ignore Friends": true
-      }
+      },
+      "star": true
     },
     "AimBot": {
-      "key": "key.keyboard.y",
+      "key": "key.keyboard.r",
       "settings": {
         "Range": 4.0,
         "Players Only": true,
@@ -27,10 +28,11 @@
         "Silent": false,
         "Movement Fix": true,
         "Resume Delay (ms)": 75.0
-      }
+      },
+      "star": true
     },
     "Triggerbot": {
-      "key": "key.keyboard.g",
+      "key": "",
       "settings": {
         "Players Only": true,
         "Extra Delay": -20.0,
@@ -47,10 +49,11 @@
         "Miss Delay (ms)": 120.0,
         "Ignore Friends": true,
         "Only With Weapon": true
-      }
+      },
+      "star": true
     },
     "JumpReset": {
-      "key": "key.keyboard.h",
+      "key": "",
       "settings": {
         "Chance": 90.0,
         "Late Chance": 5.0,
@@ -58,10 +61,11 @@
         "Max Hold": 3.0,
         "Only Forward": true,
         "Only In Combat": true
-      }
+      },
+      "star": true
     },
     "NameTags": {
-      "key": "key.keyboard.m",
+      "key": "",
       "settings": {
         "Health": true,
         "Armor": true,
@@ -74,10 +78,11 @@
         "Range": 96.0,
         "Item Range": 24.0,
         "Item Limit": 4.0
-      }
+      },
+      "star": true
     },
     "AutoMace": {
-      "key": "key.keyboard.v",
+      "key": "",
       "settings": {
         "Players Only": true,
         "Swap to Mace": true,
@@ -94,10 +99,11 @@
         "Swap Back": true,
         "Back Delay (ticks)": 4.0,
         "Back Jitter (ticks)": 1.0
-      }
+      },
+      "star": true
     },
     "AttributeSwap": {
-      "key": "key.keyboard.b",
+      "key": "",
       "settings": {
         "Shield Break": true,
         "Density Mace": true,
@@ -111,38 +117,28 @@
         "Swap Back": true,
         "Back Delay (ticks)": 4.0,
         "Back Jitter (ticks)": 1.0
-      }
+      },
+      "star": true
     },
     "KeyWindCharge": {
-      "key": "key.keyboard.n",
+      "key": "",
       "settings": {
         "Throw Key": "key.keyboard.z",
         "Rotation Speed": 35.0
-      }
+      },
+      "star": true
     },
     "ElytraSwap": {
-      "key": "key.keyboard.o",
+      "key": "",
       "settings": {
         "Swap Key": "key.keyboard.x",
         "Swap Back": true,
         "Back Delay (ticks)": 4.0
-      }
-    },
-    "AutoShield": {
-      "key": "key.keyboard.u",
-      "settings": {
-        "Range": 5.0,
-        "Only When Looking": true,
-        "Projectiles": true,
-        "Archers": true,
-        "Archer Range": 32.0,
-        "Ignore Friends": true,
-        "Select From Hotbar": false,
-        "Hold (ticks)": 6.0
-      }
+      },
+      "star": true
     },
     "AutoTotem": {
-      "key": "key.keyboard.j",
+      "key": "",
       "settings": {
         "Mode": "Refill",
         "Delay (ms)": 50.0,
@@ -154,7 +150,8 @@
         "Open Below Health": 0.0,
         "Smallest Stack First": false,
         "Hesitation (%)": 0.0
-      }
+      },
+      "star": true
     }
   }
 }

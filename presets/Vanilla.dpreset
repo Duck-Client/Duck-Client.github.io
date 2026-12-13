@@ -4,7 +4,7 @@
   "version": 1,
   "modules": {
     "CrystalAura": {
-      "key": "key.keyboard.v",
+      "key": "key.keyboard.r",
       "settings": {
         "Mode": "Smart",
         "Target Range": 10.0,
@@ -40,10 +40,11 @@
         "Hit Break Crystal": true,
         "Hit Swap Back": true,
         "Hit Back Delay (ticks)": 3.0
-      }
+      },
+      "star": true
     },
     "AutoAnchor": {
-      "key": "key.keyboard.b",
+      "key": "",
       "settings": {
         "Mode": "On Bind",
         "Place Key": "key.keyboard.x",
@@ -56,10 +57,11 @@
         "Double Tap": false,
         "Double Tap Lead (ticks)": 1.0,
         "Double Tap Melee Damage": 10.0
-      }
+      },
+      "star": true
     },
     "AnchorExploder": {
-      "key": "key.keyboard.n",
+      "key": "",
       "settings": {
         "Range": 4.5,
         "Min Damage": 6.0,
@@ -72,10 +74,11 @@
         "Ignore Friends": true,
         "Only In Encounter": false,
         "Pause At Health": 0.0
-      }
+      },
+      "star": true
     },
     "AutoBlockExplosive": {
-      "key": "key.keyboard.u",
+      "key": "",
       "settings": {
         "Range": 6.0,
         "Min Damage": 4.0,
@@ -84,10 +87,11 @@
         "Rotation Speed": 180.0,
         "Reaction Min": 0.0,
         "Reaction Max": 1.0
-      }
+      },
+      "star": true
     },
     "AutoTotem": {
-      "key": "key.keyboard.j",
+      "key": "",
       "settings": {
         "Mode": "Refill",
         "Delay (ms)": 80.0,
@@ -99,10 +103,11 @@
         "Open Below Health": 0.0,
         "Smallest Stack First": false,
         "Hesitation (%)": 0.0
-      }
+      },
+      "star": true
     },
     "AutoRefill": {
-      "key": "key.keyboard.i",
+      "key": "",
       "settings": {
         "Items": [
           "minecraft:end_crystal",
@@ -117,19 +122,21 @@
         "Delay (ms)": 100.0,
         "Refill Below": 1.0,
         "Replace Other Items": false
-      }
+      },
+      "star": true
     },
     "PopCounter": {
-      "key": "key.keyboard.o",
+      "key": "",
       "settings": {
         "HUD List": true,
         "Chat Message": true,
         "Include Self": true,
         "Max Lines": 6.0
-      }
+      },
+      "star": true
     },
     "NameTags": {
-      "key": "key.keyboard.m",
+      "key": "",
       "settings": {
         "Health": true,
         "Armor": true,
@@ -142,7 +149,8 @@
         "Range": 96.0,
         "Item Range": 24.0,
         "Item Limit": 4.0
-      }
+      },
+      "star": true
     }
   }
 }

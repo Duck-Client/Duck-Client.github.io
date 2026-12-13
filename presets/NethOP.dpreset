@@ -4,16 +4,17 @@
   "version": 1,
   "modules": {
     "AimAssist": {
-      "key": "key.keyboard.r",
+      "key": "",
       "settings": {
         "Slowdown Sens": 0.15,
         "Disable While Moving": true,
         "Only In Encounter": true,
         "Ignore Friends": true
-      }
+      },
+      "star": true
     },
     "AimBot": {
-      "key": "key.keyboard.y",
+      "key": "key.keyboard.r",
       "settings": {
         "Range": 4.0,
         "Players Only": true,
@@ -27,10 +28,11 @@
         "Silent": false,
         "Movement Fix": true,
         "Resume Delay (ms)": 75.0
-      }
+      },
+      "star": true
     },
     "Triggerbot": {
-      "key": "key.keyboard.g",
+      "key": "",
       "settings": {
         "Players Only": true,
         "Extra Delay": -20.0,
@@ -47,10 +49,11 @@
         "Miss Delay (ms)": 120.0,
         "Ignore Friends": true,
         "Only With Weapon": true
-      }
+      },
+      "star": true
     },
     "JumpReset": {
-      "key": "key.keyboard.h",
+      "key": "",
       "settings": {
         "Chance": 90.0,
         "Late Chance": 5.0,
@@ -58,10 +61,11 @@
         "Max Hold": 3.0,
         "Only Forward": true,
         "Only In Combat": true
-      }
+      },
+      "star": true
     },
     "NameTags": {
-      "key": "key.keyboard.m",
+      "key": "",
       "settings": {
         "Health": true,
         "Armor": true,
@@ -74,10 +78,11 @@
         "Range": 96.0,
         "Item Range": 24.0,
         "Item Limit": 4.0
-      }
+      },
+      "star": true
     },
     "AutoPot": {
-      "key": "key.keyboard.v",
+      "key": "",
       "settings": {
         "Health": 13.0,
         "Reaction (ms)": 90.0,
@@ -90,10 +95,11 @@
         "Speed": true,
         "Strength": true,
         "Fire Resistance": false
-      }
+      },
+      "star": true
     },
     "AutoRefill": {
-      "key": "key.keyboard.b",
+      "key": "",
       "settings": {
         "Items": [
           "minecraft:splash_potion",
@@ -106,10 +112,11 @@
         "Delay (ms)": 100.0,
         "Refill Below": 1.0,
         "Replace Other Items": false
-      }
+      },
+      "star": true
     },
     "AutoTotem": {
-      "key": "key.keyboard.j",
+      "key": "",
       "settings": {
         "Mode": "Refill",
         "Delay (ms)": 50.0,
@@ -121,7 +128,8 @@
         "Open Below Health": 0.0,
         "Smallest Stack First": false,
         "Hesitation (%)": 0.0
-      }
+      },
+      "star": true
     }
   }
 }

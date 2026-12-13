@@ -14,7 +14,7 @@
       "star": true
     },
     "AimBot": {
-      "key": "key.keyboard.r",
+      "key": "key.keyboard.j",
       "settings": {
         "Range": 4.0,
         "Players Only": true,

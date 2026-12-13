@@ -152,6 +152,14 @@
         "Hesitation (%)": 0.0
       },
       "star": true
+    },
+    "DiagonalPearlCatch": {
+      "key": "",
+      "settings": {
+        "Catch Key": "key.keyboard.h",
+        "Distance": 12.0
+      },
+      "star": true
     }
   }
 }

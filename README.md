@@ -15,6 +15,6 @@ Install Fabric Loader and Fabric API, then either put the jar in your `mods` fol
 ## Presets
 
 [presets/](presets) holds one preset per MCTiers mode. The client downloads them on its first start; switch in the top
-right of the menu. Each holds only the modules its kit uses, with their settings. Those modules are starred, so the **Starred** tab of the menu lists them; switch on the ones you want there. Only AimBot (CrystalAura in Vanilla) and actions like throwing a wind charge have a key.
+right of the menu. Each holds only the modules its kit uses, with their settings. Those modules are starred, so the **Starred** tab of the menu lists them; switch on the ones you want there. Only AimBot and actions like throwing a wind charge have a key.
 
 Use only where client mods are allowed. Not affiliated with Mojang or Microsoft.

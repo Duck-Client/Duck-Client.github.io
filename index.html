@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DuckClient: free Minecraft client</title>
+<meta name="description" content="DuckClient is a free Fabric client for Minecraft 1.21.11 and 26.x with 76 modules in one menu.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#090a0e; --surface:#11131a; --line:rgba(255,255,255,.08); --line-hi:rgba(255,255,255,.17);
+    --text:#f2f3f7; --muted:#8c92a3; --duck:#ffc928; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;color-scheme:dark;scroll-padding-top:84px}
+  body{background:var(--bg);color:var(--text);font:16px/1.55 'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  h1,h2,h3{line-height:1.02;letter-spacing:-.035em}
+  h2{font-size:clamp(32px,4vw,48px);font-weight:700}
+  :focus-visible{outline:2px solid var(--duck);outline-offset:3px}
+  .wrap{width:min(1200px,100% - 48px);margin:0 auto}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(9,10,14,.76);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;gap:32px;height:66px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.03em;margin-right:auto}
+  .brand img{width:32px}
+  .link{color:var(--muted);font-weight:500;font-size:14px;transition:color .2s}
+  .link:hover{color:var(--text)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 24px;border-radius:10px;border:1px solid var(--line-hi);font-weight:600;font-size:15px;transition:background .2s,box-shadow .2s}
+  .btn:hover{background:rgba(255,255,255,.06)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn.solid{background:var(--duck);border-color:var(--duck);color:#14100a}
+  .btn.solid:hover{background:#ffd455;box-shadow:0 8px 32px rgba(255,201,40,.28)}
+  .btn.small{padding:8px 17px;font-size:14px}
+
+  .hero{position:relative;display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;padding:96px 0 112px}
+  .hero::before{content:"";position:absolute;z-index:-1;inset:-120px -20% 0 30%;background:radial-gradient(closest-side,rgba(59,130,246,.17),transparent)}
+  h1{font-size:clamp(40px,4.7vw,60px);font-weight:800;letter-spacing:-.05em;line-height:1.04}
+  h1 span{display:block;white-space:nowrap}
+  .hero p{color:var(--muted);font-size:18px;margin:24px 0 32px;max-width:22em}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .versions-note{margin-top:22px;font-size:14px;color:var(--muted)}
+
+  /* a working copy of the in-game menu, in its own colors */
+  .gui{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;padding:8px;background:#0d0f14;border:1px solid rgba(255,255,255,.19);border-radius:16px;box-shadow:0 40px 90px rgba(0,0,0,.6);height:410px;font-size:13px;line-height:1.3}
+  .side{background:#1a1e2b;border-radius:11px;padding:8px;display:flex;flex-direction:column;gap:4px}
+  .gui-title{display:flex;align-items:center;gap:7px;font-weight:700;padding:4px 4px 12px}
+  .gui-title img{width:20px}
+  .side button{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;border:1px solid transparent;color:var(--muted);text-align:left}
+  .side button i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--c)}
+  .side button b{margin-left:auto;min-width:18px;font-size:11px;font-weight:700;text-align:center;border-radius:9px;background:var(--c);color:#10131a}
+  .side button b:empty{display:none}
+  .side button[aria-pressed=true]{background:rgba(59,130,246,.16);border-color:var(--blue);color:var(--text)}
+  .pane{background:#12151c;border-radius:11px;padding:12px;display:flex;flex-direction:column;min-height:0}
+  .pane-head{display:flex;justify-content:space-between;font-weight:600;margin-bottom:10px}
+  .pane-head span{color:#5e6475;font-weight:400}
+  .rows{display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#3a4052 transparent}
+  .rows button{flex:none;display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:7px;background:#1b1f2a;color:#b9becb}
+  .rows button:hover{background:#222736}
+  .rows button[aria-pressed=true]{color:#fff;background:#1e2434}
+  .sw{width:26px;height:14px;border-radius:7px;background:#2e3343;position:relative;flex:none;transition:background .15s}
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#f4f5f8;transition:left .15s}
+  [aria-pressed=true]>.sw,.sw.on{background:var(--c)}
+  [aria-pressed=true]>.sw::after,.sw.on::after{left:14px}
+
+  /* game chat, tilted until you point at it */
+  .side-show{min-width:0}
+  .chat{background:linear-gradient(160deg,#151823,#0e1017);border:1px solid var(--line-hi);border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 80px rgba(59,130,246,.12);transform:perspective(1300px) rotateY(-9deg) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .chat:hover{transform:perspective(1300px) rotateY(0) rotateX(0)}
+  .chat-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+  .chat-bar img{width:20px}
+  .chat-bar span{margin-left:auto;color:#52c77a;font-weight:500}
+  .log{height:276px;padding:18px 20px;font:13.5px/1.5 'JetBrains Mono',monospace;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;overflow:hidden}
+  .log .mod-name{color:#52c77a}
+  .log .cmd{color:var(--duck)}
+  .log .result{font-weight:700;color:#fff}
+  .caret{display:inline-block;width:8px;height:1.1em;margin-left:2px;vertical-align:text-bottom;background:var(--duck);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+  .stats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .stats b{display:block;font-size:26px;letter-spacing:-.03em;line-height:1.1;color:var(--duck)}
+  .stats span{color:var(--muted);font-size:13px}
+
+  section{padding:96px 0;border-top:1px solid var(--line)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+  .head p{color:var(--muted)}
+  .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .mod{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s}
+  .mod:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+  .mod div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .mod h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
+  .mod p{color:var(--muted);font-size:15px;margin-top:12px}
+
+  .get{display:grid;grid-template-columns:5fr 7fr;gap:56px}
+  .about p{color:var(--muted);margin-top:16px;max-width:22em}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .seg{position:relative;display:grid;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:4px;margin-bottom:16px}
+  .pill{position:absolute;left:0;top:0;border-radius:8px;background:#262b39}
+  .pill.ready{transition:transform .35s cubic-bezier(.3,1.25,.5,1),width .35s}
+  .seg button{position:relative;padding:9px 4px;border-radius:8px;color:var(--muted);font-weight:600;font-size:14px}
+  .seg button:hover{color:var(--text)}
+  .seg button[aria-pressed=true]{color:var(--text)}
+  .versions{grid-template-columns:repeat(6,1fr)}
+  .panel .btn{width:100%}
+  .ways{grid-template-columns:1fr 1fr;margin:28px 0 18px}
+  .steps{padding-left:20px;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:8px;min-height:104px}
+  .steps[hidden]{display:none}
+  .steps li::marker{color:var(--duck);font-weight:700}
+  .steps code{font:13px 'JetBrains Mono',monospace;color:var(--text);overflow-wrap:anywhere}
+
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:28px 0 40px}
+  footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+
+  @media (max-width:960px){
+    .hero,.get{grid-template-columns:minmax(0,1fr);gap:48px}
+    .hero{padding:64px 0 76px}
+    .mods{grid-template-columns:repeat(2,1fr)}
+    section{padding:64px 0}
+  }
+  @media (max-width:560px){
+    .link{display:none}
+    .gui{grid-template-columns:112px minmax(0,1fr)}
+    .mods{grid-template-columns:1fr}
+    .versions{grid-template-columns:repeat(3,1fr)}
+    .log{height:348px;padding:14px;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.chat{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"/>
+  </symbol>
+</svg>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt="">DuckClient</a>
+    <a class="link" href="#modules">Modules</a>
+    <a class="link" href="https://github.com/Duck-Client/Duck-Client.github.io/discussions">Discussions</a>
+    <a class="link" href="https://github.com/Duck-Client/Duck-Client.github.io/issues/new/choose">Report a bug</a>
+    <a class="btn solid small" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <div>
+      <h1><span>Calm on top.</span><span>Busy underneath.</span></h1>
+      <p>A free Minecraft client with 76 modules in one menu.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#download"><svg><use href="#i-download"/></svg>Download DuckClient</a>
+        <a class="btn" href="#modules">See modules</a>
+      </div>
+      <p class="versions-note">Fabric, Minecraft 1.21.11 to 26.3. Mods folder or injector.</p>
+    </div>
+    <div class="side-show">
+      <div class="chat" role="img" aria-label="Example: DuckClient finds structures in chat, then works out the world seed">
+        <div class="chat-bar"><img src="logo.png" alt="">In game<span>SeedCracker on</span></div>
+        <div class="log" id="log" aria-hidden="true"></div>
+      </div>
+      <div class="stats">
+        <div><b>76</b><span>modules</span></div>
+        <div><b>6</b><span>Minecraft versions</span></div>
+        <div><b>Free</b><span>to download</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="modules">
+    <div class="wrap">
+      <div class="head">
+        <h2>The best of it</h2>
+        <p>Nine of the 76.</p>
+      </div>
+      <div class="mods">
+        <article class="mod" style="--c:#e0524f"><div><h3>AimBot</h3><span class="sw on"></span></div><p>Silent mode aims while your camera stays put.</p></article>
+        <article class="mod" style="--c:#e0524f"><div><h3>Triggerbot</h3><span class="sw on"></span></div><p>Times jump hits so they land as crits.</p></article>
+        <article class="mod" style="--c:#e0524f"><div><h3>AutoTotem</h3><span class="sw on"></span></div><p>Refills your offhand and keeps a spare on the hotbar.</p></article>
+        <article class="mod" style="--c:#e0524f"><div><h3>CrystalAura</h3><span class="sw on"></span></div><p>Places where you look and breaks crystals around your target.</p></article>
+        <article class="mod" style="--c:#e0524f"><div><h3>AutoMace</h3><span class="sw on"></span></div><p>Breaks a raised shield with the axe, then smashes.</p></article>
+        <article class="mod" style="--c:#4fa7e0"><div><h3>ESP</h3><span class="sw on"></span></div><p>Health-colored boxes and tracers through walls.</p></article>
+        <article class="mod" style="--c:#4fa7e0"><div><h3>X-Ray</h3><span class="sw on"></span></div><p>Filters out the fake ores anti-xray servers send.</p></article>
+        <article class="mod" style="--c:#52c77a"><div><h3>SeedCracker</h3><span class="sw on"></span></div><p>Works out the seed from temples, huts and shipwrecks.</p></article>
+        <article class="mod" style="--c:#b067e0"><div><h3>SelfDestruct</h3><span class="sw on"></span></div><p>Wipes the injected client out of the running game.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap get">
+      <div class="about">
+        <h2>One menu</h2>
+        <p>Press Right Shift in game. Switch tabs and toggle things here to try it.</p>
+        <p>Presets for all eight MCTiers kits are downloaded the first time you start.</p>
+      </div>
+      <div class="gui" aria-label="Preview of the DuckClient menu">
+    <div class="side" id="tabs">
+      <div class="gui-title"><img src="logo.png" alt="">DuckClient</div>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><div id="tab-name"></div><span id="tab-count"></span></div>
+      <div class="rows" id="rows"></div>
+    </div>
+  </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap get">
+      <div class="about">
+        <h2>Get DuckClient</h2>
+        <p>One jar, two ways to run it: as a normal mod, or injected into a game that is already open. Both need Fabric and Fabric API.</p>
+      </div>
+      <div class="panel">
+        <div class="seg versions" id="versions" aria-label="Minecraft version"></div>
+        <a class="btn solid" id="dl" download><svg><use href="#i-download"/></svg><span></span></a>
+        <div class="seg ways" id="ways" aria-label="How to run it">
+          <button type="button" data-way="mod">Mods folder</button>
+          <button type="button" data-way="inject">Inject</button>
+        </div>
+        <ol class="steps" id="way-mod">
+          <li>Put the jar in your <code>mods</code> folder.</li>
+          <li>Start Minecraft.</li>
+          <li>Press Right Shift.</li>
+        </ol>
+        <ol class="steps" id="way-inject" hidden>
+          <li>Start Minecraft without the jar in <code>mods</code>.</li>
+          <li>Run <code id="cmd"></code> with a JDK.</li>
+          <li>Pick your game, press Inject, then Right Shift.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 DuckClient. Not affiliated with Mojang or Microsoft.</p>
+    <p><a href="https://github.com/Duck-Client/Duck-Client.github.io/discussions">Discussions</a> &nbsp; <a href="https://github.com/Duck-Client/Duck-Client.github.io/issues/new/choose">Report a bug</a></p>
+    <p>Use only where client mods are allowed.</p>
+  </div>
+</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const el = (tag, html) => { const e = document.createElement(tag); e.innerHTML = html; if (tag === 'button') e.type = 'button'; return e; };
+
+  const tabs = [
+    ['Combat', '#e0524f', 'AimBot HitFlick AntiBot AimAssist AutoClicker AutoAnchor AnchorExploder AutoXbow AutoInstacart AutoBlockExplosive CrystalAura AutoTotem AutoPot AutoArmor AutoShield BowAimbot AutoWeb AutoDrain AutoDrainWeb Triggerbot AutoMace AutoLungeSwap SpearDTap KeyWindCharge AutoRefill ChestStealer AttributeSwap SprintReset JumpReset'],
+    ['Render', '#4fa7e0', 'BaseFinder Search EntitySearch ItemESP Trajectories LogoutSpots Tracers ShieldStatus ESP X-Ray EnchantViewer TNTTimer NameTags StorageESP ChestHUD PopCounter StrongholdFinder Waypoints AntiDebuff Chams FullBright'],
+    ['Movement', '#3cc4b4', 'Freecam Bridge SafeWalk AutoClutch DiagonalPearlCatch Parkour AutoTool ElytraSwap Sprint Goto AutoMine AutoBuild'],
+    ['Seed', '#52c77a', 'SeedCracker SeedOres EndRoute SlimeChunks LootPredictor'],
+    ['Network', '#b067e0', 'FakeLag Backtrack KnockbackDelay PingSpoof AutoReconnect SelfDestruct'],
+  ];
+  const on = new Set(['AimBot', 'CrystalAura', 'AutoTotem']);
+
+  const show = index => {
+    const [name, color, list] = tabs[index];
+    const modules = list.split(' ');
+    $('tab-name').textContent = name;
+    $('tab-count').textContent = `${modules.length} modules`;
+    $('rows').style.setProperty('--c', color);
+    $('rows').replaceChildren(...modules.map(module => {
+      const row = el('button', `${module}<span class="sw"></span>`);
+      row.setAttribute('aria-pressed', on.has(module));
+      row.onclick = () => {
+        on.has(module) ? on.delete(module) : on.add(module);
+        row.setAttribute('aria-pressed', on.has(module));
+        count();
+      };
+      return row;
+    }));
+    $('rows').scrollTop = 0;
+    tabButtons.forEach((b, i) => b.setAttribute('aria-pressed', i === index));
+  };
+  const count = () => tabButtons.forEach((b, i) =>
+    b.querySelector('b').textContent = tabs[i][2].split(' ').filter(m => on.has(m)).length || '');
+
+  const tabButtons = tabs.map(([name, color], i) => {
+    const b = el('button', `<i></i>${name}<b></b>`);
+    b.style.setProperty('--c', color);
+    b.onclick = () => show(i);
+    $('tabs').appendChild(b);
+    return b;
+  });
+  show(0);
+  count();
+
+  const versions = ['26.3','26.2','26.1.2','26.1.1','26.1','1.21.11'];
+  const segment = box => {
+    const pill = el('span', '');
+    pill.className = 'pill';
+    box.prepend(pill);
+    const slide = () => {
+      const b = box.querySelector('[aria-pressed=true]');
+      pill.style.width = `${b.offsetWidth}px`;
+      pill.style.height = `${b.offsetHeight}px`;
+      pill.style.transform = `translate(${b.offsetLeft}px, ${b.offsetTop}px)`;
+    };
+    addEventListener('resize', slide);
+    document.fonts.ready.then(() => { slide(); requestAnimationFrame(() => pill.classList.add('ready')); });
+    return chosen => {
+      for (const b of box.querySelectorAll('button')) b.setAttribute('aria-pressed', b === chosen);
+      slide();
+    };
+  };
+
+  const chooseVersion = segment($('versions'));
+  const pick = button => {
+    const version = button.textContent, jar = `duckclient-${version}-1.2.1.jar`;
+    chooseVersion(button);
+    $('dl').href = `https://github.com/Duck-Client/Duck-Client.github.io/releases/download/v1.2.1/${jar}`;
+    $('dl').querySelector('span').textContent = `Download for Minecraft ${version}`;
+    $('cmd').textContent = `java -jar ${jar}`;
+  };
+  for (const version of versions) {
+    const b = el('button', version);
+    b.onclick = () => pick(b);
+    $('versions').appendChild(b);
+  }
+  pick($('versions').querySelector('button'));
+
+  const chooseWay = segment($('ways'));
+  const way = button => {
+    chooseWay(button);
+    $('way-mod').hidden = button.dataset.way !== 'mod';
+    $('way-inject').hidden = button.dataset.way !== 'inject';
+  };
+  for (const b of $('ways').querySelectorAll('button')) b.onclick = () => way(b);
+  way($('ways').querySelector('button'));
+
+  const script = [
+    ['found', 'Found desert pyramid (14, -3). 1 collected'],
+    ['found', 'Found swamp hut (-22, 31). 2 collected'],
+    ['found', 'Found shipwreck (8, 47). 3 collected'],
+    ['cmd', '/duckclient seed chest'],
+    ['found', 'Searching, about 12 seconds...'],
+    ['result', 'World seed: -4176144997902289642.'],
+  ];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(done => setTimeout(done, still ? 0 : ms));
+  (async () => {
+    const caret = el('span', '');
+    caret.className = 'caret';
+    for (const [kind, text] of script) {
+      const line = el('div', kind === 'cmd' ? '' : '<span class="mod-name">[SeedCracker]</span> ');
+      line.className = kind;
+      await wait(kind === 'result' ? 1400 : 700);
+      $('log').appendChild(line);
+      if (kind === 'cmd') {
+        line.appendChild(caret);
+        for (const letter of text) { await wait(55); caret.before(letter); }
+        await wait(400);
+        caret.remove();
+      } else line.append(text);
+    }
+    $('log').lastChild.appendChild(caret);
+  })();
+</script>
+</body>
+</html>

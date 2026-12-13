@@ -1,0 +1,24 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: input
+    id: mc
+    attributes: {label: Minecraft version, placeholder: "26.3"}
+    validations: {required: true}
+  - type: input
+    id: mod
+    attributes: {label: DuckClient version / jar name}
+    validations: {required: true}
+  - type: dropdown
+    id: how
+    attributes:
+      label: How was it loaded
+      options: [mods folder, injector]
+  - type: textarea
+    id: what
+    attributes: {label: What happened and what did you expect, description: Include the module and its settings}
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes: {label: latest.log or crash report, description: "Paste or attach logs/latest.log or the file in crash-reports"}

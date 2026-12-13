@@ -1,0 +1,8 @@
+name: Feature request
+description: Suggest a module, setting or server tab
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: What should it do and why}
+    validations: {required: true}

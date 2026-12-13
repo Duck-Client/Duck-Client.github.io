@@ -315,9 +315,9 @@
 
   const chooseVersion = segment($('versions'));
   const pick = button => {
-    const version = button.textContent, jar = `duckclient-${version}-1.2.1.jar`;
+    const version = button.textContent, jar = `duckclient-${version}-1.2.2.jar`;
     chooseVersion(button);
-    $('dl').href = `https://github.com/Duck-Client/Duck-Client.github.io/releases/download/v1.2.1/${jar}`;
+    $('dl').href = `https://github.com/Duck-Client/Duck-Client.github.io/releases/download/v1.2.2/${jar}`;
     $('dl').querySelector('span').textContent = `Download for Minecraft ${version}`;
     $('cmd').textContent = `java -jar ${jar}`;
   };

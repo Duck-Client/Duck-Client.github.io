@@ -298,12 +298,12 @@
 
   // SHA-256 of each release jar, which is also its VirusTotal report id
   const hashes = {
-    '26.3': 'a57b2eaef40bf327dc042fc987d206d95bcc56768fe3130684833529ed1d3d21',
-    '26.2': '7bc9a50b6863de69a8215e99618fb9ba85776370bb5af1f899e6f57a21222b8d',
-    '26.1.2': '79fa7887e551becb2da9491b4f15c50afbc9e9f8ce3cc49d579d6d999a2f8daa',
-    '26.1.1': '6a648dd220a00229b4c5e9ea966e1c9b4cf8c0da0906c1ee0384fdf1bc818656',
-    '26.1': 'd0eb79e30a81d31d8e8def327a427c76b9adaa23517c2065b4190a0d3d730d00',
-    '1.21.11': '4ec54eef9e417afc7c6f4fb7f82c7fc7e8956a31166473ff8eb96ed904669b1b',
+    '26.3': '96580b33e40d45b4a33f89a401cb9e7a3ce9e12221a167f7e88280cc1056cd2e',
+    '26.2': '0cfe3ebb5b2adc94f4551e0eee32b6c81c8e9c97cc8781dfea6e3e3c08752b22',
+    '26.1.2': '7bb909fc0ffd0475af0862c056cb6fa14a8d54c0c35d1a12a8ce7b46ced4962d',
+    '26.1.1': 'd703e866959200db65a0fbcc84f5352dff6c638d6014af4e1aa594e9757c7d91',
+    '26.1': '147ab1ab02d409ab318c69ef3338021f024908f4b1e5e0ba57cfe321c4ce039d',
+    '1.21.11': 'ac2d3697b74f39b7df918ea3d82433ff8cf04bd7ebba368f5d4b554094c37eac',
   };
   const versions = ['26.3','26.2','26.1.2','26.1.1','26.1','1.21.11'];
   const segment = box => {
@@ -326,7 +326,7 @@
 
   const chooseVersion = segment($('versions'));
   const pick = button => {
-    const version = button.textContent, jar = `duckclient-${version}-1.2.3.jar`;
+    const version = button.textContent, jar = `duckclient-${version}-1.2.4.jar`;
     chooseVersion(button);
     $('dl').href = `https://github.com/Duck-Client/Duck-Client.github.io/releases/download/download/${jar}`;
     $('dl').querySelector('span').textContent = `Download for Minecraft ${version}`;

@@ -1,0 +1,200 @@
+{
+  "client": "DuckClient",
+  "format": "dpreset",
+  "version": 1,
+  "modules": {
+    "AimAssist": {
+      "key": "",
+      "settings": {
+        "Slowdown Sens": 0.15,
+        "Disable While Moving": true,
+        "Only In Encounter": true,
+        "Ignore Friends": true
+      },
+      "star": true
+    },
+    "AimBot": {
+      "key": "key.keyboard.j",
+      "settings": {
+        "Range": 4.0,
+        "Engage Range": 3.5,
+        "Players Only": true,
+        "Visible Only": true,
+        "Only In Encounter": true,
+        "Priority": "Crosshair",
+        "Lag Compensation": true,
+        "Switch Targets": true,
+        "Ignore Friends": true,
+        "Only With Weapon": true,
+        "Silent": false,
+        "Movement Fix": true,
+        "Resume Delay (ms)": 50.0
+      },
+      "star": true
+    },
+    "Triggerbot": {
+      "key": "",
+      "settings": {
+        "Players Only": true,
+        "Extra Delay": -20.0,
+        "Mouse Over Delay": 0.0,
+        "Only In Encounter": false,
+        "Anti Upwards Hit": true,
+        "Auto Select": false,
+        "Punish Crit Range": 2.5,
+        "Crit Timeout": 12.0,
+        "No Sweep Hits": false,
+        "Early Hit Chance": 0.0,
+        "Reaction Jitter (ms)": 15.0,
+        "Miss Chance %": 2.0,
+        "Miss Delay (ms)": 90.0,
+        "Ignore Friends": true,
+        "Only With Weapon": true
+      },
+      "star": true
+    },
+    "JumpReset": {
+      "key": "",
+      "settings": {
+        "Chance": 96.0,
+        "Late Chance": 3.0,
+        "Min Hold": 1.0,
+        "Max Hold": 3.0,
+        "Only Forward": true,
+        "Only In Combat": true
+      },
+      "star": true
+    },
+    "NameTags": {
+      "key": "",
+      "settings": {
+        "Health": true,
+        "Armor": true,
+        "Hands": true,
+        "Distance": true,
+        "Durability Bars": true,
+        "Pops": true,
+        "Friend Color": true,
+        "Scale": 1.0,
+        "Range": 96.0,
+        "Item Range": 24.0,
+        "Item Limit": 4.0
+      },
+      "star": true
+    },
+    "AttributeSwap": {
+      "key": "",
+      "settings": {
+        "Shield Break": true,
+        "Density Mace": false,
+        "Breach Swap": false,
+        "Reach Swap": false,
+        "Totem Hit": false,
+        "Min Fall": 1.6,
+        "Density Min Fall": 8.0,
+        "Breach Max Fall": 7.0,
+        "Miss Chance %": 0.0,
+        "Swap Back": true,
+        "Back Delay (ticks)": 3.0,
+        "Back Jitter (ticks)": 1.0
+      },
+      "star": true
+    },
+    "AutoShield": {
+      "key": "",
+      "settings": {
+        "Projectiles": true,
+        "Archers": true,
+        "Archer Range": 32.0,
+        "Ignore Friends": true,
+        "Select From Hotbar": false,
+        "Hold (ticks)": 6.0
+      },
+      "star": true
+    },
+    "AutoWeb": {
+      "key": "",
+      "settings": {
+        "Target Range": 6.0,
+        "Reaction (ms)": 40.0,
+        "Cooldown (ticks)": 10.0,
+        "Prefer Offhand": false,
+        "Ignore Friends": true
+      },
+      "star": true
+    },
+    "AutoDrain": {
+      "key": "",
+      "settings": {
+        "Reaction (ms)": 45.0,
+        "Reaction Jitter (ms)": 5.0,
+        "Miss Chance %": 0.0,
+        "Ignore Friends": true
+      },
+      "star": true
+    },
+    "AutoDrainWeb": {
+      "key": "",
+      "settings": {
+        "Reaction (ms)": 75.0,
+        "Reaction Jitter (ms)": 25.0,
+        "Prefer Offhand": false,
+        "Ignore Friends": true
+      },
+      "star": true
+    },
+    "AutoPot": {
+      "key": "",
+      "settings": {
+        "Health": 10.0,
+        "Reaction (ms)": 20.0,
+        "Reaction Jitter (ms)": 8.0,
+        "Cooldown (ticks)": 8.0,
+        "Wait For Ground": false,
+        "Low Warning": 0.0,
+        "Buffs": "Keybind",
+        "Buff Key": "key.keyboard.z",
+        "Speed": true,
+        "Strength": true,
+        "Fire Resistance": true
+      },
+      "star": true
+    },
+    "AutoRefill": {
+      "key": "",
+      "settings": {
+        "Items": [
+          "minecraft:ender_pearl",
+          "minecraft:golden_apple",
+          "minecraft:cobweb"
+        ],
+        "Slots": [
+          "minecraft:ender_pearl=9",
+          "minecraft:golden_apple=5",
+          "minecraft:cobweb=4"
+        ],
+        "Delay (ms)": 70.0,
+        "Refill Below": 1.0,
+        "Replace Other Items": false
+      },
+      "star": true
+    },
+    "ShieldStatus": {
+      "key": "",
+      "settings": {
+        "Render HUD": true
+      },
+      "star": true
+    },
+    "PopCounter": {
+      "key": "",
+      "settings": {
+        "HUD List": true,
+        "Chat Message": true,
+        "Include Self": true,
+        "Max Lines": 6.0
+      },
+      "star": true
+    }
+  }
+}

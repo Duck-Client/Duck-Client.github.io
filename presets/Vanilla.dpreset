@@ -23,7 +23,7 @@
         "Tick Jitter": 1.0,
         "Rotation Speed": 90.0,
         "Reaction Min (ticks)": 2.0,
-        "Reaction Max (ticks)": 4.0,
+        "Reaction Max (ticks)": 3.0,
         "Hesitate Chance (%)": 0.0,
         "Swap to Crystal": true,
         "Ignore Friends": true,
@@ -68,7 +68,7 @@
         "Max Self Damage": 6.0,
         "Anti Suicide": true,
         "Reaction Min": 3.0,
-        "Reaction Max": 5.0,
+        "Reaction Max": 4.0,
         "Silent Aim": false,
         "Rotation Speed": 180.0,
         "Ignore Friends": true,
@@ -94,9 +94,9 @@
       "key": "",
       "settings": {
         "Mode": "Refill",
-        "Delay (ms)": 80.0,
-        "Slot Speed (ms)": 60.0,
-        "Slot Jitter (ms)": 20.0,
+        "Delay (ms)": 40.0,
+        "Slot Speed (ms)": 45.0,
+        "Slot Jitter (ms)": 15.0,
         "Double Totem": true,
         "Totem Slot": 2.0,
         "Pop Speed Up (%)": 90.0,
@@ -112,16 +112,20 @@
         "Items": [
           "minecraft:end_crystal",
           "minecraft:obsidian",
+          "minecraft:respawn_anchor",
+          "minecraft:glowstone",
           "minecraft:ender_pearl"
         ],
         "Slots": [
-          "minecraft:end_crystal=3",
+          "minecraft:end_crystal=5",
           "minecraft:obsidian=4",
-          "minecraft:ender_pearl=5"
+          "minecraft:respawn_anchor=6",
+          "minecraft:glowstone=7",
+          "minecraft:ender_pearl=8"
         ],
-        "Delay (ms)": 100.0,
+        "Delay (ms)": 70.0,
         "Refill Below": 1.0,
-        "Replace Other Items": false
+        "Replace Other Items": true
       },
       "star": true
     },

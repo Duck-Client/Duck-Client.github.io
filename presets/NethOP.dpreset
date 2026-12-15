@@ -17,17 +17,20 @@
       "key": "key.keyboard.j",
       "settings": {
         "Range": 4.0,
+        "Engage Range": 3.5,
         "Players Only": true,
         "Visible Only": true,
         "Only In Encounter": true,
         "Mace Ignores Encounter": true,
         "Mace Range": 7.0,
         "Priority": "Crosshair",
+        "Lag Compensation": true,
+        "Switch Targets": true,
         "Ignore Friends": true,
         "Only With Weapon": true,
         "Silent": false,
         "Movement Fix": true,
-        "Resume Delay (ms)": 75.0
+        "Resume Delay (ms)": 50.0
       },
       "star": true
     },
@@ -44,9 +47,9 @@
         "Crit Timeout": 12.0,
         "No Sweep Hits": false,
         "Early Hit Chance": 0.0,
-        "Reaction Jitter (ms)": 25.0,
-        "Miss Chance %": 3.0,
-        "Miss Delay (ms)": 120.0,
+        "Reaction Jitter (ms)": 15.0,
+        "Miss Chance %": 2.0,
+        "Miss Delay (ms)": 90.0,
         "Ignore Friends": true,
         "Only With Weapon": true
       },
@@ -55,8 +58,8 @@
     "JumpReset": {
       "key": "",
       "settings": {
-        "Chance": 90.0,
-        "Late Chance": 5.0,
+        "Chance": 96.0,
+        "Late Chance": 3.0,
         "Min Hold": 1.0,
         "Max Hold": 3.0,
         "Only Forward": true,
@@ -85,8 +88,8 @@
       "key": "",
       "settings": {
         "Health": 13.0,
-        "Reaction (ms)": 90.0,
-        "Reaction Jitter (ms)": 40.0,
+        "Reaction (ms)": 20.0,
+        "Reaction Jitter (ms)": 8.0,
         "Cooldown (ticks)": 8.0,
         "Wait For Ground": false,
         "Low Warning": 0.0,
@@ -102,14 +105,17 @@
       "key": "",
       "settings": {
         "Items": [
-          "minecraft:splash_potion",
           "minecraft:golden_apple"
         ],
-        "Slots": [
-          "minecraft:splash_potion=3",
-          "minecraft:golden_apple=4"
+        "Potions": [
+          "healing=2-6",
+          "speed=7",
+          "strength=8"
         ],
-        "Delay (ms)": 100.0,
+        "Slots": [
+          "minecraft:golden_apple=9"
+        ],
+        "Delay (ms)": 70.0,
         "Refill Below": 1.0,
         "Replace Other Items": false
       },
@@ -119,10 +125,10 @@
       "key": "",
       "settings": {
         "Mode": "Refill",
-        "Delay (ms)": 50.0,
-        "Slot Speed (ms)": 60.0,
-        "Slot Jitter (ms)": 20.0,
-        "Double Totem": true,
+        "Delay (ms)": 30.0,
+        "Slot Speed (ms)": 45.0,
+        "Slot Jitter (ms)": 15.0,
+        "Double Totem": false,
         "Totem Slot": 2.0,
         "Pop Speed Up (%)": 90.0,
         "Open Below Health": 0.0,
